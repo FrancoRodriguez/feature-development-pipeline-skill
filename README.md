@@ -4,7 +4,7 @@
 [![Google Antigravity](https://img.shields.io/badge/Agentic_AI-Google_Antigravity-4285F4.svg)](https://github.com/FrancoRodriguez/feature-development-pipeline-skill)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/FrancoRodriguez/feature-development-pipeline-skill/pulls)
 
-A structured, **7-phase multi-agent software engineering pipeline** (plus companion `git-worktree` isolation skill) for agentic AI coding assistants (**Google Antigravity**, **Cursor**, **Claude Code**, **Windsurf**, **AGY CLI**).
+A structured, **7-phase multi-agent software engineering pipeline** (plus companion `git-worktree` isolation and `agent-context-hygiene` skills) for agentic AI coding assistants (**Google Antigravity**, **Cursor**, **Claude Code**, **Windsurf**, **Grok Build**, **AGY CLI**).
 
 It combines **pre-write Git worktree isolation**, **seam-driven specifications with mandatory human gates**, **parallel semantic graph exploration + assertion-first TDD**, **adversarial Red Team stress-testing**, **independent Tech Lead code review**, and **pre-commit `DOCS-SYNC` verification**.
 
@@ -14,6 +14,7 @@ It combines **pre-write Git worktree isolation**, **seam-driven specifications w
 
 * **🌳 Pre-Write Git Worktree Isolation (`git-worktree`)** — Cuts a dedicated `../<repo>-wt-<slug>` worktree before writing a single stub or test, bootstraps untracked stack files (`.env`, `master.key`, `node_modules`), prevents branch collisions across parallel sessions, and sweeps stale merged worktrees (> 7 days).
 * **🧭 Explicit Tiered Model Routing** — Routes frontier models (`pro`) to architecture specs, adversarial Red Team, and independent code review; fast models (`flash`) to TDD/implementation loops (with 2-bounce escalation); and lightweight models (`flash_lite`) to read-only codebase graph exploration.
+* **🧹 Cross-Agent Context & Session Hygiene (`agent-context-hygiene`)** — Prevents context rot and token bloat across Cursor, Antigravity, Claude Code, and Windsurf with one-ticket-per-session isolation, `< 3K` always-on rules budgets, surgical subagent briefs, `/handoff` session splitting, and `/audit-rules` overhead audits.
 * **📋 Phase 1 & 2: Grill-Me Spec, Seams & Mandatory User Gate** — Defines public contract seams, `Touch` paths, and explicit Non-Goals before pausing for human approval.
 * **🧪 Phase 3: Parallel Graph Exploration + Assertion-First TDD Red** — Maps downstream callers/subclasses concurrently while creating minimal seam stubs so new specs fail **on behavioral assertions**, never on missing imports or `NameError`.
 * **💻 Phase 4: TDD Green, Separate Refactor & Visual UI Check** — Enforces Deep Modules, repository-only data access, separate Green vs. Refactor moves, browser visual checks for UI work, full consumer suites, and test file type-checking (`tsc --noEmit`).
@@ -49,25 +50,46 @@ graph TD
 ### Option 1: Google Antigravity (Global User Skills)
 
 ```bash
-mkdir -p ~/.gemini/config/skills/feature-development-pipeline ~/.gemini/config/skills/git-worktree
+mkdir -p ~/.gemini/config/skills/feature-development-pipeline \
+         ~/.gemini/config/skills/git-worktree \
+         ~/.gemini/config/skills/agent-context-hygiene
 cp SKILL.md ~/.gemini/config/skills/feature-development-pipeline/SKILL.md
 cp skills/git-worktree/SKILL.md ~/.gemini/config/skills/git-worktree/SKILL.md
+cp skills/agent-context-hygiene/SKILL.md ~/.gemini/config/skills/agent-context-hygiene/SKILL.md
 ```
 
-### Option 2: Repository-Local Skills (Cursor, Claude Code, Antigravity)
+### Option 2: Cursor / Grok Build (Personal Skills + Slash Commands)
 
 ```bash
-mkdir -p .agents/skills/workflow/feature-development-pipeline .agents/skills/tooling/git-worktree
+mkdir -p ~/.cursor/skills/feature-development-pipeline \
+         ~/.cursor/skills/git-worktree \
+         ~/.cursor/skills/agent-context-hygiene \
+         ~/.cursor/commands
+cp SKILL.md ~/.cursor/skills/feature-development-pipeline/SKILL.md
+cp skills/git-worktree/SKILL.md ~/.cursor/skills/git-worktree/SKILL.md
+cp skills/agent-context-hygiene/SKILL.md ~/.cursor/skills/agent-context-hygiene/SKILL.md
+cp skills/agent-context-hygiene/commands/*.md ~/.cursor/commands/
+```
+
+### Option 3: Repository-Local Skills (Cursor, Claude Code, Windsurf, Antigravity)
+
+```bash
+mkdir -p .agents/skills/workflow/feature-development-pipeline \
+         .agents/skills/tooling/git-worktree \
+         .agents/skills/workflow/agent-context-hygiene
 cp SKILL.md .agents/skills/workflow/feature-development-pipeline/SKILL.md
 cp skills/git-worktree/SKILL.md .agents/skills/tooling/git-worktree/SKILL.md
+cp skills/agent-context-hygiene/SKILL.md .agents/skills/workflow/agent-context-hygiene/SKILL.md
 ```
 
 ---
 
 ## 📂 Repository Contents
 
-* [`SKILL.md`](SKILL.md) — 7-Phase Multi-Agent Feature Development Pipeline & Model Routing table.
+* [`SKILL.md`](SKILL.md) — 7-Phase Multi-Agent Feature Development Pipeline, Model Routing table & Session Hygiene guardrails.
 * [`skills/git-worktree/SKILL.md`](skills/git-worktree/SKILL.md) — Companion Git Worktree lifecycle, stack bootstrap, and stale-worktree cleanup skill.
+* [`skills/agent-context-hygiene/SKILL.md`](skills/agent-context-hygiene/SKILL.md) — Multi-agent context hygiene, Rules/MCP overhead audits, tiered model routing, and clean session handoffs.
+* [`skills/agent-context-hygiene/commands/`](skills/agent-context-hygiene/commands/) — Reusable `/handoff` and `/audit-rules` slash-command templates.
 * [`LICENSE`](LICENSE) — MIT License.
 
 ---

@@ -59,6 +59,13 @@ Name the model tier explicitly on every delegated subagent call — **never rely
 - **Escalation rule**: If `feature-developer` bounces back from Phase 5 or Phase 6 **twice** for the same defect, escalate the next attempt to `pro` (after confirming scope/context is clear).
 - **Visual UI verification**: Any frontend/UI change MUST be visually inspected in a browser (desktop + mobile viewports) before entering Phase 6.
 
+### Session & Context Hygiene Guardrails
+Follow [`skills/agent-context-hygiene/SKILL.md`](skills/agent-context-hygiene/SKILL.md) throughout the run:
+- **One Feature per Session**: Never run multiple unrelated `/feature` tickets or PRs inside the same parent session. Open a separate session per ticket (paired with its own `git-worktree`).
+- **Surgical Subagent Briefs**: Pass `<WT_PATH>`, touched files, Phase 1 seams, and explicit done criteria to every subagent so workers do not re-read all workspace rules/specs from scratch.
+- **Shallow Trees & Direct Checks**: Avoid nested subagents unless strictly needed, and run simple deterministic CLI checks (linters, test suites) directly instead of spawning a dedicated subagent.
+- **Context Ceiling (55–60%)**: If parent context approaches 55–60% between phases (e.g., before entering Phase 5 or Phase 6), run `/compact` or generate a clean handoff rather than degrading review quality.
+
 ---
 
 ## Phase 1: Pre-Implementation, Seams & Ticket Creation
