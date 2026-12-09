@@ -1,17 +1,19 @@
 ---
 name: feature-development-pipeline
 description: >-
-  Autonomous 7-phase multi-agent feature development pipeline for AI coding
+  Autonomous 8-phase multi-agent feature development pipeline for AI coding
   assistants (Google Antigravity, Cursor, Claude Code). Enforces pre-write git
   worktree isolation, seam-driven specs with mandatory user approval, parallel
   graph exploration and assertion-first TDD Red, separate Green/Refactor steps,
   adversarial Red Team stress-testing, independent Tech Lead code review with
-  DOCS-SYNC gating, explicit git staging, and stale worktree cleanup.
+  DOCS-SYNC gating, explicit git staging, stale worktree cleanup, and a
+  subagent-driven marketing-worthiness gate with human approval before staging
+  launch drafts.
 ---
 
 # Feature Development Pipeline Skill
 
-A structured, 7-phase multi-agent software engineering pipeline for AI coding assistants. Every feature or bugfix progresses through explicit architectural seams, isolated git worktrees, assertion-first TDD, adversarial stress-testing, and independent pre-commit gates.
+A structured, 8-phase multi-agent software engineering pipeline for AI coding assistants. Every feature or bugfix progresses through explicit architectural seams, isolated git worktrees, assertion-first TDD, adversarial stress-testing, independent pre-commit gates, and an optional marketing-worthiness subagent gate for user-facing releases.
 
 ---
 
@@ -39,6 +41,8 @@ graph TD
 
     REVIEW -- Rejected --> D
     REVIEW -- Approved --> F["Phase 7: Explicit Commit, PR Draft/Open, Class Memory & Worktree Sweep"]
+    F --> MKT["Phase 8: Marketing Worthiness Subagent<br><i>feature-marketing-evaluator (flash) -> Human Gate</i>"]
+    MKT -- "Human Approves" --> MKT_STAGE["Phase 8B: Marketing Producer Subagent<br><i>Render, Visual QA & Stage Pending Draft Only</i>"]
 ```
 
 ---
@@ -55,6 +59,8 @@ Name the model tier explicitly on every delegated subagent call — **never rely
 | 4 | `feature-developer` | Workhorse / Fast | `flash` | Minimal Green implementation and clean refactoring |
 | 5 | `feature-red-team-adversary` | Frontier | `pro` | Adversarial security, concurrency, and resilience probing |
 | 6 | `feature-code-reviewer` | Frontier | `pro` | Independent diff review, empirical suite check, `DOCS-SYNC` |
+| 8 | `feature-marketing-evaluator` | Workhorse / Fast | `flash` | Read-only marketability audit (`YES/NO` + draft campaign brief) |
+| 8B | `feature-marketing-producer` *(if approved)* | Workhorse / Fast | `flash` | Creative rendering, visual QA, and pending-approval draft staging |
 
 - **Escalation rule**: If `feature-developer` bounces back from Phase 5 or Phase 6 **twice** for the same defect, escalate the next attempt to `pro` (after confirming scope/context is clear).
 - **Visual UI verification**: Any frontend/UI change MUST be visually inspected in a browser (desktop + mobile viewports) before entering Phase 6.
@@ -180,3 +186,40 @@ Follow [`skills/git-worktree/SKILL.md`](skills/git-worktree/SKILL.md) **before**
    - Record any new architectural pattern or defect class into the project's institutional memory / owning skill.
 6. **End-of-Run Stale Worktree Sweep**:
    - Run the non-intrusive check from [`skills/git-worktree/SKILL.md` §6](skills/git-worktree/SKILL.md) for worktrees **> 7 days old whose PR already merged**. Report the finished task first; only if candidates exist, list them (including uncommitted file counts) and ask confirmation before running `git worktree remove`.
+
+---
+
+## Phase 8: Marketing Worthiness Subagent & Human Approval Gate (Product Repos Only)
+
+**Subagent**: `feature-marketing-evaluator` (`research` / read-only) · **Model**: `flash`
+
+> [!IMPORTANT]
+> **Applicability Guard:** Execute Phase 8 only when the repository ships a user-facing product with an active marketing studio, changelog, or social-staging pipeline (e.g., a local studio CLI or marketing skill). For pure internal tooling, libraries, or infrastructure repos, skip Phase 8 with a single-line note.
+
+### Step 8.1: Read-Only Marketability Evaluation (Subagent)
+Invoke `feature-marketing-evaluator` (`flash`, read-only) with the branch diff (`git -C <WT_PATH> diff --stat origin/<base-branch>`), release notes / changelog entry (if present), and feature summary. The subagent returns a concise structured verdict:
+
+1. **Verdict & Score:** `MARKETABLE: YES | NO` (`Score 0–100`)
+   - **`YES` (`>= 70`):** User-facing capability that drives product adoption, retention, viral sharing, or B2B/B2C acquisition (e.g., seasonal recaps, shareable cards, major UX upgrades, automated integrations).
+   - **`NO` (`< 70`):** Internal refactors, linter/chore commits, CI plumbing, admin-only tweaks, or minor bugfixes without an external user story.
+2. **If `MARKETABLE: YES`, return a concise Marketing Brief grounded strictly in verified diff capabilities:**
+   - **Target Audience:** Existing Users / Retention, Acquisition (B2B/B2C), or Both.
+   - **Recommended Format & Campaign Mode:** `carousel`, `single_image`, or `reel` + Organic Feature Post vs. Organic Feature-Launch Campaign (zero paid spend) vs. Paid Ad Candidate.
+   - **Opening Hook (`<= 125` chars):** Front-loaded above social caption truncation with accurate feature scope (explicitly flagging excluded roles/modes so copy never overclaims).
+   - **Creative Outline (3–4 beats):** Concrete value props verified in the branch diff.
+   - **Privacy & Brand Safety Check:** Zero PII / minor exposure, zero demo/test data leaks, compliant brand links and hashtags.
+
+### Step 8.2: Mandatory Human Decision Gate (Never Auto-Stage or Auto-Publish)
+- If **`MARKETABLE: NO`**: Add a one-line summary (`Marketing Evaluator: internal/non-marketable change — skipped.`) and end the pipeline cleanly.
+- If **`MARKETABLE: YES`**: Present the concise Marketing Brief to the user and ask via an explicit human choice gate:
+  1. **(Recommended)** Stage as a **`pending_approval` draft** in the product's marketing review queue.
+  2. Stage as a **`pending_approval` draft** **AND** register it as an **Organic Feature-Launch Campaign** on the marketing calendar/agenda.
+  3. **Skip** marketing for this feature.
+
+### Step 8.3: Delegated Creative Staging (Only Upon Explicit Human Approval)
+**Subagent**: `feature-marketing-producer` (`flash`)
+- Executes only after the human explicitly opts in:
+  1. Pulls fresh live product metrics (if applicable) and follows the repository's local marketing/design skill.
+  2. Renders platform-safe visual creatives locally and visually inspects **every rendered image/keyframe** before upload.
+  3. Stages strictly as **`pending_approval`** (NEVER auto-scheduled and NEVER auto-published directly to live social feeds) with an idempotent deduplication fingerprint (`feature_launch:<slug>:<YYYY-MM>`).
+  4. If requested, logs the corresponding **Organic Feature-Launch Campaign** entry in the marketing agenda and returns the draft review link.

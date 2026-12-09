@@ -4,9 +4,9 @@
 [![Google Antigravity](https://img.shields.io/badge/Agentic_AI-Google_Antigravity-4285F4.svg)](https://github.com/FrancoRodriguez/feature-development-pipeline-skill)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/FrancoRodriguez/feature-development-pipeline-skill/pulls)
 
-A structured, **7-phase multi-agent software engineering pipeline** (plus companion `git-worktree` isolation and `agent-context-hygiene` skills) for agentic AI coding assistants (**Google Antigravity**, **Cursor**, **Claude Code**, **Windsurf**, **Grok Build**, **AGY CLI**).
+A structured, **8-phase multi-agent software engineering pipeline** (plus companion `git-worktree` isolation and `agent-context-hygiene` skills) for agentic AI coding assistants (**Google Antigravity**, **Cursor**, **Claude Code**, **Windsurf**, **Grok Build**, **AGY CLI**).
 
-It combines **pre-write Git worktree isolation**, **seam-driven specifications with mandatory human gates**, **parallel semantic graph exploration + assertion-first TDD**, **adversarial Red Team stress-testing**, **independent Tech Lead code review**, and **pre-commit `DOCS-SYNC` verification**.
+It combines **pre-write Git worktree isolation**, **seam-driven specifications with mandatory human gates**, **parallel semantic graph exploration + assertion-first TDD**, **adversarial Red Team stress-testing**, **independent Tech Lead code review**, **pre-commit `DOCS-SYNC` verification**, and a **subagent-driven marketing-worthiness gate** with explicit human approval.
 
 ---
 
@@ -21,6 +21,7 @@ It combines **pre-write Git worktree isolation**, **seam-driven specifications w
 * **🥊 Phase 5: Adversarial Red Team Gate** — Attacks multi-tenant isolation, race conditions, malformed inputs, N+1 queries, and 429/504 failure modes with reproducing failing specs.
 * **🛡️ Phase 6: Independent Tech Lead Review & `DOCS-SYNC` Gate** — Fresh-context review verifying empirical suite execution counts (zero silent skips), `DOCS-SYNC: PASS` across `AGENTS.md` / skills / ADRs, and defect **class** recording on bugfixes.
 * **🔀 Phase 7: Explicit Staging, Safe PR Handoff & Worktree Sweep** — Enforces `git add <paths>` (never `git add .`), clean commit messages without AI trailers, strict no-auto-merge guardrails, and stale worktree cleanup prompts.
+* **📣 Phase 8: Marketing Worthiness Subagent & Human Approval Gate** — Automatically evaluates whether shipped user-facing features merit a launch post or organic campaign via a read-only `flash` subagent (`MARKETABLE: YES | NO`, accurate feature boundaries, `<= 125`-char hook, privacy check), then pauses for human Yes/No confirmation before delegating creative rendering and `pending_approval` draft staging (never auto-publishing).
 
 ---
 
@@ -41,6 +42,8 @@ graph TD
     RT -- "Passed" --> CR["Phase 6: Independent Tech Lead Review + DOCS-SYNC Gate"]
     CR -- "Rejected / Drift" --> D
     CR -- "Approved" --> G["Phase 7: Explicit Commit, PR Draft/Open, Class Memory & Worktree Sweep"]
+    G --> MKT["Phase 8: Marketing Evaluator Subagent (flash) -> Human Approval Gate"]
+    MKT -- "Approved" --> MKT_DRAFT["Phase 8B: Marketing Producer Subagent (Pending Draft Only)"]
 ```
 
 ---
@@ -86,7 +89,7 @@ cp skills/agent-context-hygiene/SKILL.md .agents/skills/workflow/agent-context-h
 
 ## 📂 Repository Contents
 
-* [`SKILL.md`](SKILL.md) — 7-Phase Multi-Agent Feature Development Pipeline, Model Routing table & Session Hygiene guardrails.
+* [`SKILL.md`](SKILL.md) — 8-Phase Multi-Agent Feature Development Pipeline, Model Routing table, Session Hygiene guardrails & Marketing Worthiness Gate.
 * [`skills/git-worktree/SKILL.md`](skills/git-worktree/SKILL.md) — Companion Git Worktree lifecycle, stack bootstrap, and stale-worktree cleanup skill.
 * [`skills/agent-context-hygiene/SKILL.md`](skills/agent-context-hygiene/SKILL.md) — Multi-agent context hygiene, Rules/MCP overhead audits, tiered model routing, and clean session handoffs.
 * [`skills/agent-context-hygiene/commands/`](skills/agent-context-hygiene/commands/) — Reusable `/handoff` and `/audit-rules` slash-command templates.
